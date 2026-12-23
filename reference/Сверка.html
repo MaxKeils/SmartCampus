@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Корпус №1 · Сверка планов</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f3f6f1;color:#133f34;font:16px system-ui;max-width:1740px;padding:20px 3vw}
+header,nav,label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}header{position:sticky;background:#f3f6f1ee;top:0;z-index:2;padding:8px 0;justify-content:space-between}
+h1{font-size:clamp(19px,2vw,30px);letter-spacing:-.04em;margin:0}button,a{font:inherit;color:inherit;background:#fff;border:0;border-radius:14px;padding:10px 17px;cursor:pointer;text-decoration:none}
+button[aria-pressed=true]{background:#104b3e;color:white}p{max-width:84ch;line-height:1.5}figure{margin:16px 0}figcaption{display:flex;align-items:center;justify-content:space-between}a{font-size:14px;margin-bottom:5px}
+div{overflow:auto;border-radius:12px;max-height:56vh;background:#dbe6dd}
+img{display:block;width:var(--w,100%);height:auto}#source{aspect-ratio:3.1}#source img{margin-top:calc(var(--w,100%) * var(--top));margin-bottom:calc(var(--w,100%) * -.29)}
+input{accent-color:#104b3e}small{color:#476b61}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,22%);gap:3vw;align-items:start}section{min-width:0}
+aside{position:sticky;top:90px}aside img{width:100%;border-radius:20px;box-shadow:0 14px 40px #11393217}aside>a{padding:0;display:block;background:transparent}#note{background:#e3ede3;padding:14px 18px;border-radius:16px;max-width:none}
+@media(max-width:860px){main{display:block}aside{max-width:360px;margin:30px auto}header{position:static}#source{min-height:160px}button{padding-inline:12px}}
+</style>
+<header><h1>Корпус №1 · Сверка планов</h1><nav aria-label="Этаж"></nav>
+<label>Масштаб <input type="range" min="100" max="500" step="25" value="100"><output>100%</output></label></header>
+<main><section><p>Фотография сверху сохраняет все исходные детали. На увеличенной копии ниже генерация изменила часть цифр и линий. Для сверки номеров и перегородок используйте верхний снимок.</p>
+<p id="note" aria-live="polite"></p>
+<figure><figcaption><b>Оригинал</b><a target="_blank">Открыть JPG ↗</a></figcaption><div id="source"><img alt="Оригинал плана этажа"></div></figure>
+<figure><figcaption><b>Генеративное улучшение</b><a target="_blank">Открыть отдельно ↗</a></figcaption><div><img alt="Версия для сравнения"></div></figure>
+</section><aside><b>На экране Android</b><p>Планы развёрнуты по ориентации первого этажа. При увеличении на карте открываются дополнительные номера.</p>
+<a id="android" target="_blank"><img alt="Этаж в приложении SmartCampus"></a></aside></main>
+<script>
+const qs=s=>document.querySelector(s), pictures=[...document.querySelectorAll('figure')]
+const notes={
+ 2:'На копии сжато правое крыло. Пропущены короткая стенка в верхнем ряду и угол перегородки у правой лестницы. В приложении обе восстановлены по фото. Номера условные.',
+ 3:'Сверены центральный второй свет, левое крыло, площадки и крайний уступ справа. Генерация изменила значки и ступени. На фото нет номеров, поэтому нумерация и положение двери 1‑312 условные.',
+ 4:'На копии пропала 417А и появился повтор 429 вместо 428. На карте 47 разных номеров с оригинала, включая буквенные суффиксы. Положение проёма рядом с 406А приблизительное.',
+ 5:'На копии вместо 528 и 527 появились 543 и 5211. В карту вошли 23 однозначные подписи с фотографии. Засвеченные номера, две похожие подписи 1‑524 и неясные суффиксы оставлены без привязки.'
+}
+function show(n){
+ document.querySelectorAll('button').forEach((el,i)=>el.setAttribute('aria-pressed',n===i+2))
+ qs('#source').style.setProperty('--top',-({2:252,3:208,4:247,5:201}[n]/1280))
+ pictures.forEach((el,i)=>{
+ const href=i?'enhanced/'+n+'.png':n+'.jpg'
+ el.querySelector('a').href=el.querySelector('img').src=href
+ el.querySelector('div').scrollTo(0,0)
+ })
+ qs('#note').textContent=notes[n]
+ qs('#android').href=qs('#android img').src='android/'+n+'.png'
+}
+for(let n=2;n<=5;n++){
+ const b=document.createElement('button')
+ b.textContent=n+' эт.'; b.onclick=()=>show(n); qs('nav').append(b)
+}
+qs('input').oninput=e=>{
+ const size=e.target.value+'%'
+ document.body.style.setProperty('--w',size);qs('output').textContent=size
+}
+show(2)
+</script></html>
