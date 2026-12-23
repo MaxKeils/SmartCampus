@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Театральная площадь, 3D</title>
+  <style>
+    html,body,canvas,#labels{width:100%;height:100%;margin:0;overflow:hidden;touch-action:none}
+    html,body{position:relative;width:var(--map-width,100%);height:var(--map-height,100vh)}
+    #labels{position:absolute;inset:0;pointer-events:none}
+    span{position:absolute;translate:-50% -50%;background:#fffefaf0;border-radius:9px;
+         color:#132d27;padding:3px 9px;white-space:nowrap;font:600 11px sans-serif}
+  </style>
+</head>
+<body>
+<canvas aria-label="Театральная площадь. Вращение и масштаб"></canvas>
+<div id="labels"></div>
+<script src="three-town.min.js"></script>
+<script src="channel.js"></script>
+<script src="city.js"></script>
+</body>
+</html>

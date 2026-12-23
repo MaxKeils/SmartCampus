@@ -1,0 +1,38 @@
+.levelTabs,.browseActions,.pickPlace{display:flex;align-items:center;gap:6px}
+.levelTabs{padding:3px;border-radius:17px;background:var(--shade-panel);gap:3px}
+.levelTabs button{flex:1;justify-content:center;min-width:0;min-height:44px;border-radius:14px;font-size:17px;font-weight:650;color:var(--sub);font-variant-numeric:tabular-nums}
+.levelTabs .picked{background:var(--nav-ink);color:var(--on-ink);box-shadow:0 3px 10px #10392f2a}
+.browseActions{margin-top:7px}
+.pickPlace{flex:1;text-align:left;justify-content:space-between;font-size:18px;letter-spacing:-.035em;min-height:50px;padding:1px 7px}
+.pickPlace small,.roomHit small{font-size:12px;display:block;font-weight:530;color:var(--sub);letter-spacing:-.01em;margin-bottom:2px}
+.pickPlace svg{flex:none}
+#hits .roomHit{content-visibility:auto;contain-intrinsic-height:54px;min-height:54px}
+.roomHit small{margin-top:3px}
+.planPin{transform:translate(-50%,-50%);position:absolute;display:flex;align-items:center;justify-content:center;border-radius:10px;min-height:25px;min-width:31px;color:#25443f;background:#fffff9ed;font:660 13px/1 Golos,Onest,sans-serif;box-shadow:0 2px 6px #173c331c;letter-spacing:-.025em;padding:3px 5px}
+button.planPin{pointer-events:auto;touch-action:none}
+.planPin.activeRoom{font-size:17px;min-height:40px;min-width:80px;border:2px solid #fffffb;background:#09684f;color:white;box-shadow:0 4px 14px #173c3345}
+.planPin.landingPin{background:#fbdfa4;color:#6a4a21}
+.planPin.landingPin svg{width:18px;height:18px}
+.planPin.facility{background:#d2f1ed;color:#156358}
+@media(max-height:610px){
+ .levelTabs button{min-height:38px}
+ .browseActions{margin-top:3px}
+ .pickPlace{font-size:15px;min-height:42px}
+}
+@media(max-height:510px) and (min-width:510px){
+ body:not(.guiding) #nav{max-height:calc(var(--map-height) - 100px)}
+ .levelTabs button{min-height:36px}
+ .pickPlace small{font-size:11px}
+ .browseActions .ib{width:40px;min-width:40px}
+}
+@media(max-width:739px) and (min-height:511px), (max-width:509px) {
+  body.upperFloor #zoom {
+    top:auto;bottom:146px;right:10px;display:grid;grid-template-columns:repeat(2,46px)
+  }
+  body.upperFloor #zoom button.ib{width:46px;height:46px;min-width:46px}
+}
+@media(max-height:510px) and (min-width:510px) {
+ body.upperFloor #zoom{bottom:12px;top:auto;display:grid;grid-template-columns:repeat(2,41px)}
+ body.upperFloor #zoom button.ib{width:41px;height:41px;min-width:41px}
+}
+
