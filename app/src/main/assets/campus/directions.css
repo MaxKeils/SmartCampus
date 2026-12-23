@@ -1,0 +1,42 @@
+.originChip,.entryChoice,.routeOrigin{
+ color:var(--text-action);font-size:14px;letter-spacing:-.02em;
+ font-weight:620;min-height:46px;padding:0 13px;border-radius:16px;
+ background:var(--shade-panel);gap:6px;white-space:nowrap
+}
+.routeOrigin{margin-top:7px;min-height:42px;border-radius:22px}
+body.guiding #nav .guideHint{margin-top:4px}
+.picking .pickPlace{justify-content:flex-start;font-size:16px;gap:9px}
+.picking .pickPlace span{line-height:1.18}
+.picking .pickPlace small{font-size:13px}
+.picking .entryChoice{color:var(--on-ink);background:var(--nav-ink)}
+#routeNotice{position:absolute;top:34%;left:50%;transform:translateX(-50%);padding:12px 19px;
+ font:600 15px/1.36 Onest,sans-serif;width:max-content;max-width:calc(100% - 44px);text-align:center;
+ pointer-events:none;border-radius:19px;background:var(--nav-ink);color:var(--on-ink);z-index:20;box-shadow:0 6px 20px #0f232a2b}
+.picking #stage{cursor:crosshair}
+@media(max-width:380px){
+ .picking .pickPlace{font-size:14px;gap:6px;padding-inline:0}
+ .entryChoice,.originChip{padding-inline:10px}
+}
+@media(max-height:620px){
+ body.guiding #levels .glass{max-height:calc(var(--map-height)*.54 - 78px);overflow:auto}
+ .routeOrigin{min-height:37px;margin-top:4px}
+}
+
+button.pin.from{pointer-events:auto}
+#manualStart{position:absolute;pointer-events:none;transform:translate(-50%,-50%);width:19px;height:19px;
+ border-radius:50%;background:#08795d;border:3px solid #fff;box-shadow:0 0 0 7px #08795d42,0 3px 7px #18473866;z-index:5}
+#stage .startRoom{background:#d8f7df;color:#105442;border:2px solid #08795d;border-radius:15px}
+.planPin.startRoom{min-width:78px;min-height:38px;font-size:15px}
+
+@media(min-width:560px) and (max-height:510px){
+ body.guiding{--card-width:clamp(242px,39vw,320px)}
+ body.guiding #nav{left:7px;right:auto;width:var(--card-width);margin:0;max-height:calc(var(--map-height) - 74px);padding:10px 12px}
+ body.guiding #levels{left:calc(var(--card-width) + 14px)}
+ body.guiding #levels .glass{max-height:calc(var(--map-height) - 82px)}
+ body.guiding #levels .glass button{min-height:40px;height:40px}
+ body.guiding #zoom{right:6px}
+ body.guiding #nav .guideHint{font-size:14px}
+ body.guiding .routeOrigin{font-size:13px;padding-inline:10px}
+ body.guiding #nav .guideRow .forward{font-size:14px;padding-inline:10px}
+}
+

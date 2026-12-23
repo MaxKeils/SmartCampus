@@ -1,0 +1,37 @@
+// Gradle project edges and code imports are separate constraints.
+def edges = [':app': [':domain', ':data'] as Set, ':domain': [] as Set, ':data': [':domain'] as Set]
+tasks.register('verifyArchitecture') {
+    group = 'verification'
+    description = 'Checks module dependencies and the separation of UI, business rules and storage.'
+    doLast {
+        if ((rootProject.subprojects*.path as Set) != edges.keySet()) {
+            throw new GradleException("Unexpected module graph. Expected ${edges.keySet()}")
+        }
+        rootProject.subprojects.each { module ->
+            def targets = module.configurations.matching {
+                it.canBeDeclared && it.name.toLowerCase().matches(".*(api|implementation|compileonly|runtimeonly)")
+            }.collectMany {
+                it.dependencies.withType(ProjectDependency).collect { dep -> dep.path }
+            } as Set
+            if (targets != edges[module.path]) {
+                throw new GradleException("${module.path} depends on $targets, expected ${edges[module.path]}")
+            }
+            module.fileTree("src/main") { include '**/*.kt' }.each { file ->
+                def imports = file.readLines('UTF-8').findAll { it.startsWith('import ') }
+                def forbidden = imports.findAll { line ->
+                    switch (module.path) {
+                        case ':domain':
+                            return line ==~ /import (android|androidx|dagger|javax\.inject|ru\.smartcampus\.data)\..*/
+                        case ':app':
+                            return line.startsWith('import ru.smartcampus.data.') &&
+                                !file.path.replace('\\', '/').contains('/ru/smartcampus/di/')
+                        case ':data':
+                            return line.startsWith('import androidx.compose.') || line.startsWith('import androidx.navigation')
+                    }
+                    return false
+                }
+                if (forbidden) throw new GradleException("Forbidden imports in $file: $forbidden")
+            }
+        }
+    }
+}
